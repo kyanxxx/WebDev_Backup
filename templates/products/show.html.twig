@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Product Details{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/products.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="product-form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h1>📦 Product Details</h1>
+        </div>
+
+        <div class="product-details">
+            <div class="detail-item">
+                <label>ID:</label>
+                <p>{{ product.id }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Name:</label>
+                <p>{{ product.name }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Description:</label>
+                <p>{{ product.description }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Price:</label>
+                <p>${{ product.price|number_format(2) }}</p>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ path('app_products_index') }}" class="btn btn-secondary">← Back to list</a>
+            <a href="{{ path('app_products_edit', {'id': product.id}) }}" class="btn btn-success">✏ Edit</a>
+
+            
+
+            <!-- ✅ Submit Order Button -->
+            <form method="post" action="{{ path('app_orders_create_from_product', {'id': product.id}) }}" style="display:inline;">
+                <button type="submit" class="btn btn-primary">🛒 Submit Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

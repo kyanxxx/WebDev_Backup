@@ -1,0 +1,140 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Harvey's Cafe - Your Cafe Shop{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css?v=3') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block body %}
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-title">
+                    <!-- ✅ Custom Logo Before Title -->
+                    <img src="{{ asset('img/Logo.png') }}" alt="Cafe Logo" class="cafe-logo">
+                    <h1>Admin Dashboard</h1>
+                </div>
+
+                <div class="user-info">
+                    <span>Welcome, Admin!</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- ✅ Content Wrapper -->
+        <div class="content-wrapper">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="{{ path('app_products_index') }}"><i class="fas fa-shopping-cart"></i> Order Now</a></li>
+                        <li><a href="{{ path('app_order_form') }}"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+                        <li><a href="#"><i class="fas fa-users"></i> Customers</a></li>
+                        <li><a href="#"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main">
+                <section class="overview">
+                    <h2>Quick Overview</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <i class="fas fa-dollar-sign icon"></i>
+                            <h3>Today's Sales</h3>
+                            <p class="value">${{ sales_today ?? 1250.50 }}</p>
+                            <span class="trend positive">+12% from yesterday</span>
+                        </div>
+                        <div class="metric-card">
+                            <i class="fas fa-utensils icon"></i>
+                            <h3>Popular Item</h3>
+                            <p class="value">{{ popular_item ?? 'Espresso' }}</p>
+                            <span class="trend">Sold: {{ popular_sales ?? 45 }} cups</span>
+                        </div>
+                        <div class="metric-card">
+                            <i class="fas fa-clock icon"></i>
+                            <h3>Recent Orders</h3>
+                            <p class="value">{{ pending_orders ?? 12 }} pending</p>
+                            <span class="trend neutral">Avg. wait: 5 min</span>
+                        </div>
+                        <div class="metric-card">
+                            <i class="fas fa-box icon"></i>
+                            <h3>Inventory Alert</h3>
+                            <p class="value">{{ low_stock_item ?? 'Coffee Beans Low' }}</p>
+                            <span class="trend negative">-20% stock</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Orders -->
+                <section class="orders">
+                    <h2>Recent Orders</h2>
+                    <div class="orders-grid">
+                        {% for order in recent_orders ?? [] %}
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-id">{{ order.id ?? '#001' }}</span>
+                                    <span class="status {{ order.status_class ?? 'preparing' }}">{{ order.status ?? 'Preparing' }}</span>
+                                </div>
+                                <div class="order-body">
+                                    <p><strong>Customer:</strong> {{ order.customer ?? 'John Doe' }}</p>
+                                    <p><strong>Items:</strong> {{ order.items ?? 'Latte x2' }}</p>
+                                    <p><strong>Total:</strong> ${{ order.total ?? 12.00 }}</p>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-id">#001</span>
+                                    <span class="status preparing">Preparing</span>
+                                </div>
+                                <div class="order-body">
+                                    <p><strong>Customer:</strong> John Doe</p>
+                                    <p><strong>Items:</strong> Latte x2</p>
+                                    <p><strong>Total:</strong> $12.00</p>
+                                </div>
+                            </div>
+
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-id">#002</span>
+                                    <span class="status ready">Ready</span>
+                                </div>
+                                <div class="order-body">
+                                    <p><strong>Customer:</strong> Jane Smith</p>
+                                    <p><strong>Items:</strong> Cappuccino`</p>
+                                    <p><strong>Total:</strong> $4.50</p>
+                                </div>
+                            </div>
+
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-id">#003</span>
+                                    <span class="status delivered">Delivered</span>
+                                </div>
+                                <div class="order-body">
+                                    <p><strong>Customer:</strong> Mike Johnson</p>
+                                    <p><strong>Items:</strong> Espresso</p>
+                                    <p><strong>Total:</strong> $3.00</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}

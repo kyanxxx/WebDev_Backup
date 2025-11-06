@@ -1,0 +1,478 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Dashboard Container - Now uses column for header + content row */
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Changed from height: 100vh to allow content to grow if needed */
+}
+
+.content-wrapper {
+    display: flex;
+    flex: 1;
+    align-items: flex-start; /* keeps top aligned */
+    justify-content: center; /* centers main content beside sidebar */
+}
+
+
+/* Header - Full width on top */
+.header {
+    background: linear-gradient(135deg, #6b4e31 0%, #8b4513 100%);
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0; /* Prevents header from shrinking */
+    z-index: 10; /* Ensures it stays on top */
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.logo-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cafe-logo {
+    height: 70px;        
+    width: auto;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-top: -2px;
+    margin-left: -80px;       
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+
+.header h1 {
+    font-size: 1.8rem;
+    font-family: 'Montserrat';
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header h1 i {
+    font-size: 2rem;
+    color: #d4af37;
+}
+
+.user-info {
+    font-family: 'Montserrat';
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.user-info i {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.user-info i:hover {
+    color: #d4af37;
+}
+
+/* NEW: Content Wrapper for Sidebar + Main (Horizontal Flex Row) */
+.content-wrapper {
+    display: flex;
+    flex: 1; /* Takes remaining space below header */
+    min-height: 0; /* Allows flex children to shrink if needed */
+}
+
+/* Sidebar - Now left-aligned in the row */
+.sidebar {
+    width: 250px;
+    background-color: #fff;
+    border-right: 1px solid #e0e0e0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    flex-shrink: 0; /* Prevents sidebar from shrinking */
+    overflow-y: auto; /* Scroll if sidebar content grows */
+    z-index: 5;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 1rem 0;
+}
+
+.sidebar li {
+    margin: 0.5rem 0;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    color: #555;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #f8f9fa;
+    color: #6b4e31;
+    border-left-color: #8b4513;
+}
+
+.sidebar i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Main Content - Now flexible width next to sidebar */
+.main {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.main h2 {
+    margin-bottom: 1.5rem;
+    color: #6b4e31;
+    font-size: 1.5rem;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 0.5rem;
+}
+
+/* Metrics Grid - Now properly positioned in main */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 cards side by side */
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+    justify-items: center;
+}
+
+@media (max-width: 1024px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.metric-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    width: 100%;
+    max-width: 260px;
+    transition: transform 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+}
+
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6b4e31, #8b4513);
+}
+
+.metric-card .icon {
+    font-size: 2.5rem;
+    color: #8b4513;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.metric-card h3 {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-card .value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #6b4e31;
+    margin-bottom: 0.25rem;
+}
+
+.metric-card .trend {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.trend.positive {
+    color: #28a745;
+}
+
+.trend.negative {
+    color: #dc3545;
+}
+
+.trend.neutral {
+    color: #6c757d;
+}
+
+/* Orders Table */
+.orders table {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-collapse: collapse;
+}
+
+.orders thead {
+    background: #f8f9fa;
+}
+
+.orders th,
+.orders td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.orders th {
+    font-weight: 600;
+    color: #6b4e31;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.orders tbody tr:hover {
+    background-color: #f8f9fa;
+    transition: background-color 0.3s ease;
+}
+
+.status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status.preparing {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.ready {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.status.delivered {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* Responsive Design - Hide/collapse sidebar on mobile */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column; /* Stack vertically on small screens */
+    }
+
+    .sidebar {
+        width: 100%;
+        position: fixed;
+        top: 0; /* Overlaps header on mobile */
+        left: -100%; /* Hidden by default */
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.active {
+        left: 0; /* Slide in when active - add JS for toggle */
+    }
+
+    .main {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centers everything inside main */
+    justify-content: flex-start;
+    width: 100%;
+    }
+
+    .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 950px; /* Centers cards nicely beside sidebar */
+    margin: 0 auto 3rem auto;
+    }
+
+
+        /* Center the Quick Overview section beside the sidebar */
+    .overview {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centers horizontally */
+        justify-content: center;
+        width: 100%;
+    }
+
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        justify-content: center; /* Centers grid within section */
+        align-items: center;
+        gap: 1.5rem;
+        margin: 0 auto 3rem auto; /* centers horizontally */
+        max-width: 950px; /* keeps cards near center beside sidebar */
+    }
+
+
+    .orders th,
+    .orders td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    /* Add a mobile menu button in header if needed */
+    .header-content::after {
+        content: '\f0c9'; /* Font Awesome bars icon */
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        font-size: 1.5rem;
+        cursor: pointer;
+        display: block; /* Show on mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .header-content {
+        justify-content: space-between;
+    }
+
+    .header-content::after {
+        display: block !important; /* Force show burger icon */
+    }
+
+    .metric-card {
+        padding: 1rem;
+    }
+
+    .metric-card .value {
+        font-size: 1.5rem;
+    }
+}
+
+/* Orders Grid - Landscape Card Style */
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.order-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.order-id {
+    font-weight: bold;
+    color: #6b4e31;
+}
+
+.order-body p {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+/* Responsive Layout */
+@media (max-width: 1024px) {
+    .orders-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .orders-grid {
+        grid-template-columns: 1fr;
+    }
+}

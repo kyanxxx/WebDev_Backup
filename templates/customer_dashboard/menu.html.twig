@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Harvey's Café - Menu / Products{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/customer-dashboard.css?v=3') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-title">
+                <img src="{{ asset('img/Logo.png') }}" alt="Cafe Logo" class="cafe-logo">
+                <h1>Menu / Products</h1>
+            </div>
+            <div class="user-info">
+                <span>Welcome, {{ app.user.name ?? 'Customer' }}!</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="{{ path('app_customer_index') }}"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#" class="active"><i class="fas fa-utensils"></i> Menu / Products</a></li>
+                    <li><a href="{{ path('app_products_index') }}"><i class="fas fa-shopping-cart"></i> Order Now</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <section class="menu-section">
+                <h2>Our Best Sellers</h2>
+                <div class="menu-grid">
+                    <!-- Product 1 -->
+                    <div class="menu-card">
+                        <img src="{{ asset('img/iced-latte.jpg') }}" alt="Iced Latte">
+                        <h3>Iced Latte</h3>
+                        <p>Cool and creamy espresso with milk over ice.</p>
+                        <p class="price">$4.50</p>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="menu-card">
+                        <img src="{{ asset('img/caramel-macchiato.jpg') }}" alt="Caramel Macchiato">
+                        <h3>Caramel Macchiato</h3>
+                        <p>Rich espresso layered with vanilla and caramel.</p>
+                        <p class="price">$5.20</p>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="menu-card">
+                        <img src="{{ asset('img/mocha.jpg') }}" alt="Mocha">
+                        <h3>Mocha</h3>
+                        <p>Espresso with chocolate and steamed milk.</p>
+                        <p class="price">$4.80</p>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="menu-card">
+                        <img src="{{ asset('img/cappuccino.jpg') }}" alt="Cappuccino">
+                        <h3>Cappuccino</h3>
+                        <p>Espresso topped with steamed milk foam.</p>
+                        <p class="price">$4.00</p>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="menu-card">
+                        <img src="{{ asset('img/americano.jpg') }}" alt="Americano">
+                        <h3>Americano</h3>
+                        <p>Smooth espresso diluted with hot water.</p>
+                        <p class="price">$3.80</p>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="menu-card">
+                        <img src="{{ asset('img/frappuccino.jpg') }}" alt="Frappuccino">
+                        <h3>Frappuccino</h3>
+                        <p>Blended ice coffee with sweet whipped cream.</p>
+                        <p class="price">$5.50</p>
+                    </div>
+
+                    <!-- Product 7 -->
+                    <div class="menu-card">
+                        <img src="{{ asset('img/vanilla-latte.jpg') }}" alt="Vanilla Latte">
+                        <h3>Vanilla Latte</h3>
+                        <p>Espresso mixed with steamed milk and vanilla syrup.</p>
+                        <p class="price">$4.70</p>
+                    </div>
+
+                    <!-- Product 8 -->
+                    <div class="menu-card">
+                        <img src="{{ asset('img/hazelnut-coldbrew.jpg') }}" alt="Hazelnut Cold Brew">
+                        <h3>Hazelnut Cold Brew</h3>
+                        <p>Chilled slow-brew coffee with hazelnut flavor.</p>
+                        <p class="price">$5.10</p>
+                    </div>
+                </div>
+            </section>
+        </main> 
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Orders Overview - Admin Dashboard{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/products.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="products-container">
+    <div class="products-header">
+        <h1>☕ Orders Overview</h1>
+        {# "Create New" button removed for admin #}
+        {# <a href="{{ path('app_products_new') }}" class="btn btn-primary">＋ Create New</a> #}
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Total Orders</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr>
+                        <td>{{ product.id }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.description }}</td>
+                        <td>₱{{ product.price|number_format(2, '.', ',') }}</td>
+                        <td>{{ product.orders|length }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="no-data">No products found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

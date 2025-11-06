@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Harvey's Café - Customer Dashboard{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/customer-dashboard.css?v=1') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-title">
+                <img src="{{ asset('img/Logo.png') }}" alt="Cafe Logo" class="cafe-logo">
+                <h1>Customer Dashboard</h1>
+            </div>
+            <div class="user-info">
+                <span>Welcome, {{ app.user.name ?? 'Customer' }}!</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Wrapper -->
+    <div class="content-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="{{ path('app_customer_menu') }}"><i class="fas fa-utensils"></i> Menu / Products</a></li>
+                    <li><a href="{{ path('app_products_index') }}"><i class="fas fa-shopping-cart"></i> Order Now</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <section class="overview">
+                <h2>Quick Overview</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <i class="fas fa-clock icon"></i>
+                        <h3>Active Orders</h3>
+                        <p class="value">{{ active_orders ?? 2 }}</p>
+                        <span class="trend neutral">Currently in process</span>
+                    </div>
+                    <div class="metric-card">
+                        <i class="fas fa-list icon"></i>
+                        <h3>Total Orders</h3>
+                        <p class="value">{{ total_orders ?? 18 }}</p>
+                        <span class="trend positive">+2 this week</span>
+                    </div>
+                    <div class="metric-card">
+                        <i class="fas fa-mug-hot icon"></i>
+                        <h3>Favorite Item</h3>
+                        <p class="value">{{ favorite_item ?? 'Caramel Latte' }}</p>
+                        <span class="trend">Ordered {{ favorite_count ?? 6 }} times</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Orders -->
+            <section class="orders">
+                <h2>Recent Orders</h2>
+                <div class="orders-grid">
+                    {% for order in recent_orders ?? [] %}
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-id">{{ order.id ?? '#001' }}</span>
+                                <span class="status {{ order.status_class ?? 'preparing' }}">{{ order.status ?? 'Preparing' }}</span>
+                            </div>
+                            <div class="order-body">
+                                <p><strong>Items:</strong> {{ order.items ?? 'Latte x2' }}</p>
+                                <p><strong>Total:</strong> ${{ order.total ?? 10.00 }}</p>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-id">#001</span>
+                                <span class="status ready">Ready</span>
+                            </div>
+                            <div class="order-body">
+                                <p><strong>Items:</strong> Iced Latte x1</p>
+                                <p><strong>Total:</strong> $4.50</p>
+                            </div>
+                        </div>
+
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-id">#002</span>
+                                <span class="status delivered">Delivered</span>
+                            </div>
+                            <div class="order-body">
+                                <p><strong>Items:</strong> Mocha x2</p>
+                                <p><strong>Total:</strong> $8.00</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+{% endblock %}

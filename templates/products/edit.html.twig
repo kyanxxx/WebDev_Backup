@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Product{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/products.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="product-form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h1>✏ Edit Order</h1>
+        </div>
+
+        {{ form_start(form) }}
+            <div class="form-group">
+                <label for="product_name">Name:</label>
+                {{ form_widget(form.name, {'attr': {'class': 'form-control', 'placeholder': 'Enter product name'}}) }}
+            </div>
+
+            <div class="form-group">
+                <label for="product_description">Description:</label>
+                {{ form_widget(form.description, {'attr': {'class': 'form-control', 'placeholder': 'Enter product description'}}) }}
+            </div>
+
+            <div class="form-group">
+                <label for="product_price">Price:</label>
+                {{ form_widget(form.price, {'attr': {'class': 'form-control', 'placeholder': 'Enter product price'}}) }}
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-success">💾 Update</button>
+                <a href="{{ path('app_products_index') }}" class="btn btn-secondary">← Back to list</a>
+            </div>
+        {{ form_end(form) }}
+
+        <form method="post" action="{{ path('app_products_delete', {'id': product.id}) }}" 
+              onsubmit="return confirm('Are you sure you want to delete this product?');"
+              style="margin-top: 1rem; text-align: right;">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+            <input type="hidden" name="_method" value="DELETE">
+            <button class="btn btn-danger">🗑 Delete</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
