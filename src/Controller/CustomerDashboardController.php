@@ -5,16 +5,19 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class CustomerDashboardController extends AbstractController
 {
     #[Route('/customer/dashboard', name: 'app_customer_index')]
+    #[IsGranted('ROLE_USER')]
     public function index(): Response
     {
         return $this->render('customer_dashboard/index.html.twig');
     }
 
     #[Route('/customer/menu', name: 'app_customer_menu')]
+    #[IsGranted('ROLE_USER')]
     public function menu(): Response
     {
     $products = [

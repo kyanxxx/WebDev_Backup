@@ -1,18 +1,358 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-            <link rel="stylesheet" href="{{ asset('styles/products.css') }}">
-        {% endblock %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Harvey's Cafe{% endblock %}</title>
+    
+    {% block stylesheets %}
+        <link rel="stylesheet" href="{{ asset('css/dashboard.css?v=7') }}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% endblock %}
+</head>
+<body>
+    {% block body %}
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-title">
+                    <a href="{{ path('app_profile_index') }}" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                        <img src="{{ asset('img/Logo.png') }}" alt="Cafe Logo" class="cafe-logo" style="cursor: pointer;">
+                        <h1>{% block page_title %}{% if is_granted('ROLE_ADMIN') %}Admin Dashboard{% elseif is_granted('ROLE_STAFF') %}Staff Dashboard{% else %}Dashboard{% endif %}{% endblock %}</h1>
+                    </a>
+                </div>
 
-        {% block javascripts %}
-            {{ encore_entry_script_tags('app') }}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+                <div class="search-bar" style="flex: 1; max-width: 500px; margin: 0 2rem; display: flex; align-items: center; position: relative;">
+                    {% set currentRoute = app.request.get('_route') %}
+                    {% set searchContext = 'all' %}
+                    {% if currentRoute == 'app_products_index' or currentRoute == 'app_products_menu' or currentRoute == 'app_products_new' or currentRoute == 'app_products_edit' or currentRoute == 'app_products_show' %}
+                        {% set searchContext = 'products' %}
+                    {% elseif currentRoute == 'app_order_form' or currentRoute == 'app_orders_index' or currentRoute == 'app_orders_new' or currentRoute == 'app_orders_show' %}
+                        {% set searchContext = 'orders' %}
+                    {% elseif currentRoute starts with 'app_user' %}
+                        {% set searchContext = 'users' %}
+                    {% elseif currentRoute == 'app_dashboard' %}
+                        {% set searchContext = 'dashboard' %}
+                    {% endif %}
+                    <form action="#" method="get" class="search-form" style="display: flex; width: 100%; background: transparent; border-radius: 30px; overflow: visible; border: 2px solid #8B5A3C; transition: all 0.3s ease; position: relative;">
+                        <input type="text" name="search" id="search-input" placeholder="Search..." class="search-input" aria-label="Search" autocomplete="off" style="flex: 1; background: white; border: none; outline: none; color: #333; font-size: 1rem; padding: 0.75rem 1.25rem; border-radius: 30px 0 0 30px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+                        <button type="submit" class="search-button" aria-label="Submit search" style="background: #8B5A3C; border: none; border-radius: 0 30px 30px 0; padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 0.2s; color: white;">
+                            <i class="fas fa-search" style="font-size: 1.2rem; color: white;"></i>
+                        </button>
+                        <div id="search-results-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; border: 2px solid #8B5A3C; border-top: none; border-radius: 0 0 30px 30px; max-height: 400px; overflow-y: auto; z-index: 1000; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); margin-top: 2px;">
+                            <div id="search-results-content" style="padding: 10px;"></div>
+                        </div>
+                    </form>
+                    <input type="hidden" id="search-context" value="{{ searchContext }}">
+                </div>
+
+                <div class="user-info">
+                    {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_STAFF') %}
+                        <a href="{{ path('app_profile_index') }}" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 10px;">
+                            <span>Welcome, {% if is_granted('ROLE_ADMIN') %}Admin{% elseif is_granted('ROLE_STAFF') %}Staff{% else %}User{% endif %}!</span>
+                            <i class="fas fa-user-circle" style="cursor: pointer;" title="View Profile"></i>
+                        </a>
+                    {% else %}
+                        <a href="{{ path('app_profile_index') }}" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 10px;">
+                            <span>Welcome, {{ app.user.username|format_username }}!</span>
+                            <i class="fas fa-user-circle" style="cursor: pointer;" title="View Profile"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav>
+                    <ul>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <li><a href="{{ path('app_dashboard') }}" class="{% if app.request.get('_route') == 'app_dashboard' %}active{% endif %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        {% endif %}
+                        
+                        {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_STAFF') %}
+                            <li><a href="{{ path('app_products_index') }}" class="{% if app.request.get('_route') == 'app_products_index' %}active{% endif %}"><i class="fas fa-shopping-cart"></i> Order Now</a></li>
+                            <li><a href="{{ path('app_products_menu') }}" class="{% if app.request.get('_route') == 'app_products_menu' %}active{% endif %}"><i class="fas fa-utensils"></i> Menu / Products</a></li>
+                            <li><a href="{{ path('app_order_form') }}" class="{% if app.request.get('_route') == 'app_order_form' %}active{% endif %}"><i class="fas fa-receipt"></i> Orders</a></li>
+                        {% endif %}
+                        
+                        {% if is_granted('ROLE_USER') and not is_granted('ROLE_ADMIN') and not is_granted('ROLE_STAFF') %}
+                            <li><a href="{{ path('app_customer_index') }}" class="{% if app.request.get('_route') == 'app_customer_index' %}active{% endif %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                            <li><a href="{{ path('app_products_index') }}" class="{% if app.request.get('_route') == 'app_products_index' %}active{% endif %}"><i class="fas fa-shopping-cart"></i> Order Now</a></li>
+                            <li><a href="{{ path('app_products_menu') }}" class="{% if app.request.get('_route') == 'app_products_menu' %}active{% endif %}"><i class="fas fa-utensils"></i> Menu / Products</a></li>
+                            <li><a href="{{ path('app_profile_index') }}" class="{% if app.request.get('_route') == 'app_profile_index' or app.request.get('_route') == 'app_profile_change_password' %}active{% endif %}"><i class="fas fa-user"></i> My Profile</a></li>
+                        {% endif %}
+                        
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <li><a href="{{ path('app_user_index') }}" class="{% if app.request.get('_route') starts with 'app_user' %}active{% endif %}"><i class="fas fa-users"></i> User Management</a></li>
+                            <li><a href="{{ path('app_activity_log_index') }}" class="{% if app.request.get('_route') == 'app_activity_log_index' %}active{% endif %}"><i class="fas fa-chart-bar"></i> Activity Log</a></li>
+                        {% endif %}
+                        
+                        {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_STAFF') %}
+                            <li><a href="{{ path('app_profile_index') }}" class="{% if app.request.get('_route') == 'app_profile_index' or app.request.get('_route') == 'app_profile_change_password' %}active{% endif %}"><i class="fas fa-user"></i> My Profile</a></li>
+                        {% endif %}
+                        
+                        {% if is_granted('ROLE_USER') %}
+                            <li><a href="{{ path('app_logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main">
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="flash-message flash-{{ label }}" style="background: {% if label == 'success' %}#d4edda; color: #155724; border: 1px solid #c3e6cb;{% elseif label == 'error' %}#f8d7da; color: #721c24; border: 1px solid #f5c6cb;{% else %}#d1ecf1; color: #0c5460; border: 1px solid #bee5eb;{% endif %} padding: 15px 20px; margin: 20px auto; max-width: 1200px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <span><i class="fas fa-{% if label == 'success' %}check-circle{% elseif label == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i> {{ message }}</span>
+                            <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer; font-size: 1.2rem; padding: 0 10px;">&times;</button>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                {% block main_content %}
+                <section class="overview">
+                    <h2>Quick Overview</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <i class="fas fa-dollar-sign icon"></i>
+                            <h3>Today's Sales</h3>
+                            <p class="value">${{ sales_today ?? 1250.50 }}</p>
+                            <span class="trend positive">+12% from yesterday</span>
+                        </div>
+                        <div class="metric-card">
+                            <i class="fas fa-utensils icon"></i>
+                            <h3>Popular Item</h3>
+                            <p class="value">{{ popular_item ?? 'Espresso' }}</p>
+                            <span class="trend">Sold: {{ popular_sales ?? 45 }} cups</span>
+                        </div>
+                        <div class="metric-card">
+                            <i class="fas fa-clock icon"></i>
+                            <h3>Recent Orders</h3>
+                            <p class="value">{{ pending_orders ?? 12 }} pending</p>
+                            <span class="trend neutral">Avg. wait: 5 min</span>
+                        </div>
+                        <div class="metric-card">
+                            <i class="fas fa-box icon"></i>
+                            <h3>Inventory Alert</h3>
+                            <p class="value">{{ low_stock_item ?? 'Coffee Beans Low' }}</p>
+                            <span class="trend negative">-20% stock</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Orders -->
+                <section class="orders">
+                    <h2>Recent Orders</h2>
+                    <div class="orders-grid">
+                        {% for order in recent_orders ?? [] %}
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-id">{{ order.id ?? '#001' }}</span>
+                                    <span class="status {{ order.status_class ?? 'preparing' }}">{{ order.status ?? 'Preparing' }}</span>
+                                </div>
+                                <div class="order-body">
+                                    <p><strong>Customer:</strong> {{ order.customer ?? 'John Doe' }}</p>
+                                    <p><strong>Items:</strong> {{ order.items ?? 'Latte x2' }}</p>
+                                    <p><strong>Total:</strong> ${{ order.total ?? 12.00 }}</p>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-id">#001</span>
+                                    <span class="status preparing">Preparing</span>
+                                </div>
+                                <div class="order-body">
+                                    <p><strong>Customer:</strong> John Doe</p>
+                                    <p><strong>Items:</strong> Latte x2</p>
+                                    <p><strong>Total:</strong> $12.00</p>
+                                </div>
+                            </div>
+
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-id">#002</span>
+                                    <span class="status ready">Ready</span>
+                                </div>
+                                <div class="order-body">
+                                    <p><strong>Customer:</strong> Jane Smith</p>
+                                    <p><strong>Items:</strong> Cappuccino</p>
+                                    <p><strong>Total:</strong> $4.50</p>
+                                </div>
+                            </div>
+
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-id">#003</span>
+                                    <span class="status delivered">Delivered</span>
+                                </div>
+                                <div class="order-body">
+                                    <p><strong>Customer:</strong> Mike Johnson</p>
+                                    <p><strong>Items:</strong> Espresso</p>
+                                    <p><strong>Total:</strong> $3.00</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endblock %}
+            </main>
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block javascripts %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const searchResults = document.getElementById('search-results-dropdown');
+            const searchContent = document.getElementById('search-results-content');
+            const searchContext = document.getElementById('search-context').value;
+            let searchTimeout;
+
+            if (searchInput) {
+                // Show all products when search input is focused
+                searchInput.addEventListener('focus', function() {
+                    const query = this.value.trim();
+                    if (query.length === 0) {
+                        fetch(`/search/api?q=*&context=${searchContext}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                displaySearchResults(data, '');
+                            })
+                            .catch(error => {
+                                console.error('Search error:', error);
+                            });
+                    }
+                });
+
+                searchInput.addEventListener('input', function() {
+                    const query = this.value.trim();
+                    
+                    clearTimeout(searchTimeout);
+                    
+                    // If query is empty, show all products
+                    if (query.length === 0) {
+                        searchTimeout = setTimeout(function() {
+                            fetch(`/search/api?q=*&context=${searchContext}`)
+                                .then(response => response.json())
+                                .then(data => {
+                                    displaySearchResults(data, '');
+                                })
+                                .catch(error => {
+                                    console.error('Search error:', error);
+                                });
+                        }, 300);
+                        return;
+                    }
+                    
+                    // Search with query - will find all matching products
+                    searchTimeout = setTimeout(function() {
+                        fetch(`/search/api?q=${encodeURIComponent(query)}&context=${searchContext}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                displaySearchResults(data, query);
+                            })
+                            .catch(error => {
+                                console.error('Search error:', error);
+                            });
+                    }, 300);
+                });
+
+                // Hide dropdown when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!event.target.closest('.search-form')) {
+                        searchResults.style.display = 'none';
+                    }
+                });
+
+                // Prevent form submission
+                document.querySelector('.search-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                });
+            }
+
+            function displaySearchResults(data, query) {
+                let html = '';
+                let hasResults = false;
+
+                if (data.products && data.products.length > 0) {
+                    hasResults = true;
+                    html += '<div style="padding: 10px; border-bottom: 1px solid #e0e0e0;"><strong style="color: #8B5A3C; font-size: 14px;"><i class="fas fa-shopping-cart"></i> Products (' + data.products.length + ')</strong></div>';
+                    data.products.forEach(function(product) {
+                        html += `<a href="${product.url}" style="display: block; padding: 12px 15px; text-decoration: none; color: #333; border-bottom: 1px solid #f0f0f0; transition: background-color 0.2s;">
+                            <div style="font-weight: 600; color: #3E2723; margin-bottom: 4px;">${product.name}</div>
+                            <div style="font-size: 12px; color: #666;">${product.description || 'No description'}</div>
+                            <div style="font-size: 14px; color: #8B5A3C; font-weight: 600; margin-top: 4px;">$${parseFloat(product.price).toFixed(2)}</div>
+                        </a>`;
+                    });
+                }
+
+                if (data.orders && data.orders.length > 0) {
+                    hasResults = true;
+                    html += '<div style="padding: 10px; border-bottom: 1px solid #e0e0e0; border-top: 1px solid #e0e0e0;"><strong style="color: #8B5A3C; font-size: 14px;"><i class="fas fa-receipt"></i> Orders</strong></div>';
+                    data.orders.slice(0, 5).forEach(function(order) {
+                        html += `<a href="${order.url}" style="display: block; padding: 12px 15px; text-decoration: none; color: #333; border-bottom: 1px solid #f0f0f0; transition: background-color 0.2s;">
+                            <div style="font-weight: 600; color: #3E2723; margin-bottom: 4px;">Order #${order.id} - ${order.status}</div>
+                            <div style="font-size: 12px; color: #666;">${order.productName} x ${order.quantity}</div>
+                            <div style="font-size: 14px; color: #8B5A3C; font-weight: 600; margin-top: 4px;">$${parseFloat(order.totalPrice).toFixed(2)}</div>
+                        </a>`;
+                    });
+                    if (data.orders.length > 5) {
+                        html += `<div style="padding: 10px; text-align: center; color: #8B5A3C; font-size: 12px;">+ ${data.orders.length - 5} more orders</div>`;
+                    }
+                }
+
+                if (data.users && data.users.length > 0) {
+                    hasResults = true;
+                    html += '<div style="padding: 10px; border-bottom: 1px solid #e0e0e0; border-top: 1px solid #e0e0e0;"><strong style="color: #8B5A3C; font-size: 14px;"><i class="fas fa-users"></i> Users (${data.users.length})</strong></div>';
+                    data.users.slice(0, 5).forEach(function(user) {
+                        const statusBadge = user.status === 'active' ? 
+                            '<span style="font-size: 10px; background: #4CAF50; color: white; padding: 2px 6px; border-radius: 8px; margin-left: 6px;">Active</span>' :
+                            user.status === 'disabled' ?
+                            '<span style="font-size: 10px; background: #FF9800; color: white; padding: 2px 6px; border-radius: 8px; margin-left: 6px;">Disabled</span>' :
+                            '<span style="font-size: 10px; background: #9E9E9E; color: white; padding: 2px 6px; border-radius: 8px; margin-left: 6px;">Archived</span>';
+                        
+                        html += `<a href="${user.url}" style="display: block; padding: 12px 15px; text-decoration: none; color: #333; border-bottom: 1px solid #f0f0f0; transition: background-color 0.2s;">
+                            <div style="font-weight: 600; color: #3E2723; margin-bottom: 4px;">
+                                <span style="font-size: 11px; color: #666; margin-right: 6px;">#${user.id}</span>
+                                ${user.username} 
+                                <span style="font-size: 11px; color: #8B5A3C; background: #f0f0f0; padding: 2px 8px; border-radius: 10px; margin-left: 6px;">${user.role}</span>
+                                ${statusBadge}
+                            </div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 2px;">${user.email || 'No email'}</div>
+                            ${user.createdAt ? '<div style="font-size: 11px; color: #999;">Created: ' + user.createdAt + '</div>' : ''}
+                        </a>`;
+                    });
+                    if (data.users.length > 5) {
+                        html += `<div style="padding: 10px; text-align: center; color: #8B5A3C; font-size: 12px;">+ ${data.users.length - 5} more users</div>`;
+                    }
+                }
+
+                if (!hasResults && query.length > 0) {
+                    html = '<div style="padding: 20px; text-align: center; color: #999;"><i class="fas fa-search" style="font-size: 24px; margin-bottom: 10px; opacity: 0.3;"></i><div>No results found for "' + query + '"</div></div>';
+                } else if (!hasResults && query.length === 0) {
+                    html = '<div style="padding: 20px; text-align: center; color: #999;"><i class="fas fa-search" style="font-size: 24px; margin-bottom: 10px; opacity: 0.3;"></i><div>Start typing to search products...</div></div>';
+                }
+
+                searchContent.innerHTML = html;
+                searchResults.style.display = hasResults ? 'block' : 'none';
+
+                // Add hover effects
+                searchContent.querySelectorAll('a').forEach(function(link) {
+                    link.addEventListener('mouseenter', function() {
+                        this.style.backgroundColor = '#f5f5f5';
+                    });
+                    link.addEventListener('mouseleave', function() {
+                        this.style.backgroundColor = 'transparent';
+                    });
+                });
+            }
+        });
+    </script>
+    {% endblock %}
+</body>
 </html>

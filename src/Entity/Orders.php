@@ -15,6 +15,7 @@ class Orders
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'orders')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?Products $product = null;
 
     #[ORM\Column]

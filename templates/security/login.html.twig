@@ -1,0 +1,264 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cafe Login{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* Reset margins and padding for login page */
+        body.login-page {
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow-x: hidden;
+        }
+        
+        .login-page-wrapper {
+            background: linear-gradient(135deg, #823f08ff 0%, #3E2723 100%);
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        
+        .login-page-wrapper .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 420px;
+            width: 100%;
+        }
+        
+        .login-page-wrapper .login-header {
+            background: linear-gradient(135deg, #8B5A3C 0%, #6B4423 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .login-page-wrapper .coffee-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .login-page-wrapper .login-header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: white;
+        }
+        
+        .login-page-wrapper .login-header p {
+            margin: 8px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .login-page-wrapper .login-body {
+            padding: 40px 30px;
+        }
+        
+        .login-page-wrapper .alert {
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border: none;
+        }
+        
+        .login-page-wrapper .alert-danger {
+            background-color: #fee;
+            color: #c33;
+        }
+        
+        .login-page-wrapper .alert-info {
+            background-color: #e3f2fd;
+            color: #1976d2;
+            border-left: 4px solid #1976d2;
+        }
+        
+        .login-page-wrapper .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .login-page-wrapper .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a4a4a;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .login-page-wrapper .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .login-page-wrapper .form-control:focus {
+            outline: none;
+            border-color: #8B5A3C;
+            box-shadow: 0 0 0 3px rgba(139, 90, 60, 0.1);
+        }
+        
+        .login-page-wrapper .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .login-page-wrapper .checkbox-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .login-page-wrapper .checkbox-container label {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .login-page-wrapper .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #8B5A3C 0%, #6B4423 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .login-page-wrapper .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 90, 60, 0.3);
+        }
+        
+        .login-page-wrapper .btn-submit:active {
+            transform: translateY(0);
+        }
+        
+        .login-page-wrapper .logout-link {
+            color: #8B5A3C;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .login-page-wrapper .logout-link:hover {
+            text-decoration: underline;
+        }
+
+        .login-page-wrapper .register-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #8B5A3C;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+        
+        .login-page-wrapper .register-link:hover {
+            text-decoration: underline;
+            color: #6B4423;
+        }
+
+        .logo-container img {
+        width: 130px;   /* change size here */
+        height: auto;   /* keeps the image proportion */
+        }
+
+    </style>
+{% endblock %}
+
+{% block body %}
+<script>
+    document.body.classList.add('login-page');
+</script>
+<div class="login-page-wrapper">
+    <div class="login-container">
+        <div class="login-header">     
+                <div class="logo-container">
+                    <img src="img/Logo.png" alt="Harvey's Cafe">
+                </div>
+
+            <h1>Welcome Back</h1>
+            <p>Sign in to your cafe account</p>
+        </div>
+        
+        <div class="login-body">
+            {% if error %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            {% if app.user %}
+                <div class="alert alert-info">
+                    You are logged in as <strong>{{ app.user.userIdentifier }}</strong>. 
+                    <a href="{{ path('app_logout') }}" class="logout-link">Logout</a>
+                </div>
+            {% endif %}
+
+            <form method="post" data-turbo="false">
+                <div class="form-group">
+                    <label for="inputUsername">Username</label>
+                    <input type="text" 
+                           value="{{ last_username }}" 
+                           name="username" 
+                           id="inputUsername" 
+                           class="form-control" 
+                           autocomplete="username" 
+                           required 
+                           autofocus
+                           placeholder="Enter your username">
+                </div>
+
+                <div class="form-group">
+                    <label for="inputPassword">Password</label>
+                    <input type="password" 
+                           name="password" 
+                           id="inputPassword" 
+                           class="form-control" 
+                           autocomplete="current-password" 
+                           required
+                           placeholder="Enter your password">
+                </div>
+
+                <input type="hidden" 
+                       name="_csrf_token" 
+                       value="{{ csrf_token('authenticate') }}">
+
+                <div class="checkbox-container">
+                    <input type="checkbox" name="_remember_me" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+
+                <button class="btn-submit" type="submit">
+                    Sign in to Cafe
+                </button>
+            </form>
+            
+            <a href="{{ path('app_register') }}" class="register-link">Don't have an account?</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

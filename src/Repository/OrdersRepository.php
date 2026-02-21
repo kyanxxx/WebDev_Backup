@@ -40,4 +40,27 @@ class OrdersRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    /**
+     * Search orders by ID, status, or product name
+     */
+    public function search(string $query): array
+    {
+        $qb = $this->createQueryBuilder('o')
+            ->leftJoin('o.product', 'p');
+        
+        // Try to match as order ID if query is numeric
+        if (is_numeric($query)) {
+            $qb->where('o.id = :id')
+                ->setParameter('id', (int)$query);
+        } else {
+            $qb->where('o.status LIKE :query')
+                ->orWhere('p.name LIKE :query')
+                ->setParameter('query', '%' . $query . '%');
+        }
+        
+        return $qb->orderBy('o.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 }

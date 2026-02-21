@@ -1,109 +1,101 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Harvey's Café - Customer Dashboard{% endblock %}
+{% block title %}Harvey's Cafe - Customer Dashboard{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('css/customer-dashboard.css?v=1') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .customer-interface {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .customer-welcome-card {
+            background: linear-gradient(135deg, #6b4e31 0%, #8b4513 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .customer-welcome-content h2 {
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .customer-welcome-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .btn-order-now {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            color: #6b4e31;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-order-now:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: #f8f9fa;
+        }
+
+        .btn-order-now i {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .customer-welcome-card {
+                padding: 40px 20px;
+            }
+
+            .customer-welcome-content h2 {
+                font-size: 2rem;
+            }
+
+            .customer-welcome-content p {
+                font-size: 1rem;
+            }
+
+            .btn-order-now {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
 {% endblock %}
 
-{% block body %}
-<div class="dashboard">
-    <!-- Header -->
-    <header class="header">
-        <div class="header-content">
-            <div class="logo-title">
-                <img src="{{ asset('img/Logo.png') }}" alt="Cafe Logo" class="cafe-logo">
-                <h1>Customer Dashboard</h1>
-            </div>
-            <div class="user-info">
-                <span>Welcome, {{ app.user.name ?? 'Customer' }}!</span>
-                <i class="fas fa-user-circle"></i>
+{% block main_content %}
+    <!-- Customer Main Interface -->
+    <section class="customer-interface">
+        <div class="customer-welcome-card">
+            <div class="customer-welcome-content">
+                <h2>Welcome to Your Dashboard</h2>
+                <p>Start ordering your favorite drinks</p>
+                <a href="{{ path('app_products_index') }}" class="btn-order-now">
+                    <i class="fas fa-shopping-cart"></i>
+                    Order Now
+                </a>
             </div>
         </div>
-    </header>
+    </section>
+{% endblock %}
 
-    <!-- Wrapper -->
-    <div class="content-wrapper">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <nav>
-                <ul>
-                    <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
-                    <li><a href="{{ path('app_customer_menu') }}"><i class="fas fa-utensils"></i> Menu / Products</a></li>
-                    <li><a href="{{ path('app_products_index') }}"><i class="fas fa-shopping-cart"></i> Order Now</a></li>
-                </ul>
-            </nav>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="main">
-            <section class="overview">
-                <h2>Quick Overview</h2>
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <i class="fas fa-clock icon"></i>
-                        <h3>Active Orders</h3>
-                        <p class="value">{{ active_orders ?? 2 }}</p>
-                        <span class="trend neutral">Currently in process</span>
-                    </div>
-                    <div class="metric-card">
-                        <i class="fas fa-list icon"></i>
-                        <h3>Total Orders</h3>
-                        <p class="value">{{ total_orders ?? 18 }}</p>
-                        <span class="trend positive">+2 this week</span>
-                    </div>
-                    <div class="metric-card">
-                        <i class="fas fa-mug-hot icon"></i>
-                        <h3>Favorite Item</h3>
-                        <p class="value">{{ favorite_item ?? 'Caramel Latte' }}</p>
-                        <span class="trend">Ordered {{ favorite_count ?? 6 }} times</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Recent Orders -->
-            <section class="orders">
-                <h2>Recent Orders</h2>
-                <div class="orders-grid">
-                    {% for order in recent_orders ?? [] %}
-                        <div class="order-card">
-                            <div class="order-header">
-                                <span class="order-id">{{ order.id ?? '#001' }}</span>
-                                <span class="status {{ order.status_class ?? 'preparing' }}">{{ order.status ?? 'Preparing' }}</span>
-                            </div>
-                            <div class="order-body">
-                                <p><strong>Items:</strong> {{ order.items ?? 'Latte x2' }}</p>
-                                <p><strong>Total:</strong> ${{ order.total ?? 10.00 }}</p>
-                            </div>
-                        </div>
-                    {% else %}
-                        <div class="order-card">
-                            <div class="order-header">
-                                <span class="order-id">#001</span>
-                                <span class="status ready">Ready</span>
-                            </div>
-                            <div class="order-body">
-                                <p><strong>Items:</strong> Iced Latte x1</p>
-                                <p><strong>Total:</strong> $4.50</p>
-                            </div>
-                        </div>
-
-                        <div class="order-card">
-                            <div class="order-header">
-                                <span class="order-id">#002</span>
-                                <span class="status delivered">Delivered</span>
-                            </div>
-                            <div class="order-body">
-                                <p><strong>Items:</strong> Mocha x2</p>
-                                <p><strong>Total:</strong> $8.00</p>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            </section>
-        </main>
-    </div>
-</div>
+{% block javascripts %}
+    {{ parent() }}
 {% endblock %}

@@ -4,135 +4,156 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('css/dashboard.css?v=3') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Force horizontal layout for activities */
+        .activities-list {
+            display: flex !important;
+            flex-direction: row !important;
+            gap: 1rem !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            padding-bottom: 10px !important;
+            width: 100% !important;
+        }
+
+        .activity-card {
+            display: flex !important;
+            flex-direction: column !important;
+            min-width: 280px !important;
+            max-width: 320px !important;
+            flex-shrink: 0 !important;
+        }
+        .staff-interface {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .staff-welcome-card {
+            background: linear-gradient(135deg, #6b4e31 0%, #8b4513 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .staff-welcome-content h2 {
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .staff-welcome-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .btn-order-now {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            color: #6b4e31;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-order-now:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: #f8f9fa;
+        }
+
+        .btn-order-now i {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .staff-welcome-card {
+                padding: 40px 20px;
+            }
+
+            .staff-welcome-content h2 {
+                font-size: 2rem;
+            }
+
+            .staff-welcome-content p {
+                font-size: 1rem;
+            }
+
+            .btn-order-now {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
 {% endblock %}
 
-{% block body %}
-    <div class="dashboard">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-content">
-                <div class="logo-title">
-                    <!-- ✅ Custom Logo Before Title -->
-                    <img src="{{ asset('img/Logo.png') }}" alt="Cafe Logo" class="cafe-logo">
-                    <h1>Admin Dashboard</h1>
-                </div>
-
-                <div class="user-info">
-                    <span>Welcome, Admin!</span>
-                    <i class="fas fa-user-circle"></i>
-                </div>
+{% block main_content %}
+    {% if is_granted('ROLE_ADMIN') %}
+    <section class="overview">
+        <h2>Quick Overview</h2>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <i class="fas fa-users icon"></i>
+                <h3>Total Users</h3>
+                <p class="value">{{ stats.totalUsers ?? 0 }}</p>
+                <span class="trend">All registered users</span>
             </div>
-        </header>
-
-        <!-- ✅ Content Wrapper -->
-        <div class="content-wrapper">
-            <!-- Sidebar -->
-            <aside class="sidebar">
-                <nav>
-                    <ul>
-                        <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-                        <li><a href="{{ path('app_products_index') }}"><i class="fas fa-shopping-cart"></i> Order Now</a></li>
-                        <li><a href="{{ path('app_order_form') }}"><i class="fas fa-shopping-cart"></i> Orders</a></li>
-                        <li><a href="#"><i class="fas fa-users"></i> Customers</a></li>
-                        <li><a href="#"><i class="fas fa-chart-bar"></i> Reports</a></li>
-                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
-                    </ul>
-                </nav>
-            </aside>
-
-            <!-- Main Content -->
-            <main class="main">
-                <section class="overview">
-                    <h2>Quick Overview</h2>
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <i class="fas fa-dollar-sign icon"></i>
-                            <h3>Today's Sales</h3>
-                            <p class="value">${{ sales_today ?? 1250.50 }}</p>
-                            <span class="trend positive">+12% from yesterday</span>
-                        </div>
-                        <div class="metric-card">
-                            <i class="fas fa-utensils icon"></i>
-                            <h3>Popular Item</h3>
-                            <p class="value">{{ popular_item ?? 'Espresso' }}</p>
-                            <span class="trend">Sold: {{ popular_sales ?? 45 }} cups</span>
-                        </div>
-                        <div class="metric-card">
-                            <i class="fas fa-clock icon"></i>
-                            <h3>Recent Orders</h3>
-                            <p class="value">{{ pending_orders ?? 12 }} pending</p>
-                            <span class="trend neutral">Avg. wait: 5 min</span>
-                        </div>
-                        <div class="metric-card">
-                            <i class="fas fa-box icon"></i>
-                            <h3>Inventory Alert</h3>
-                            <p class="value">{{ low_stock_item ?? 'Coffee Beans Low' }}</p>
-                            <span class="trend negative">-20% stock</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Recent Orders -->
-                <section class="orders">
-                    <h2>Recent Orders</h2>
-                    <div class="orders-grid">
-                        {% for order in recent_orders ?? [] %}
-                            <div class="order-card">
-                                <div class="order-header">
-                                    <span class="order-id">{{ order.id ?? '#001' }}</span>
-                                    <span class="status {{ order.status_class ?? 'preparing' }}">{{ order.status ?? 'Preparing' }}</span>
-                                </div>
-                                <div class="order-body">
-                                    <p><strong>Customer:</strong> {{ order.customer ?? 'John Doe' }}</p>
-                                    <p><strong>Items:</strong> {{ order.items ?? 'Latte x2' }}</p>
-                                    <p><strong>Total:</strong> ${{ order.total ?? 12.00 }}</p>
-                                </div>
-                            </div>
-                        {% else %}
-                            <div class="order-card">
-                                <div class="order-header">
-                                    <span class="order-id">#001</span>
-                                    <span class="status preparing">Preparing</span>
-                                </div>
-                                <div class="order-body">
-                                    <p><strong>Customer:</strong> John Doe</p>
-                                    <p><strong>Items:</strong> Latte x2</p>
-                                    <p><strong>Total:</strong> $12.00</p>
-                                </div>
-                            </div>
-
-                            <div class="order-card">
-                                <div class="order-header">
-                                    <span class="order-id">#002</span>
-                                    <span class="status ready">Ready</span>
-                                </div>
-                                <div class="order-body">
-                                    <p><strong>Customer:</strong> Jane Smith</p>
-                                    <p><strong>Items:</strong> Cappuccino`</p>
-                                    <p><strong>Total:</strong> $4.50</p>
-                                </div>
-                            </div>
-
-                            <div class="order-card">
-                                <div class="order-header">
-                                    <span class="order-id">#003</span>
-                                    <span class="status delivered">Delivered</span>
-                                </div>
-                                <div class="order-body">
-                                    <p><strong>Customer:</strong> Mike Johnson</p>
-                                    <p><strong>Items:</strong> Espresso</p>
-                                    <p><strong>Total:</strong> $3.00</p>
-                                </div>
-                            </div>
-                        {% endfor %}
-                    </div>
-                </section>
-
-            </main>
+            <div class="metric-card">
+                <i class="fas fa-user-tie icon"></i>
+                <h3>Total Staff</h3>
+                <p class="value">{{ stats.totalStaff ?? 0 }}</p>
+                <span class="trend">Staff members</span>
+            </div>
+            <div class="metric-card">
+                <i class="fas fa-database icon"></i>
+                <h3>Total Records</h3>
+                <p class="value">{{ stats.totalRecords ?? 0 }}</p>
+                <span class="trend">{{ stats.totalProducts ?? 0 }} products, {{ stats.totalOrders ?? 0 }} orders</span>
+            </div>
+            <div class="metric-card">
+                <i class="fas fa-shopping-cart icon"></i>
+                <h3>Products</h3>
+                <p class="value">{{ stats.totalProducts ?? 0 }}</p>
+                <span class="trend">Total products</span>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Dashboard Information Section -->
+    <section class="dashboard-info" style="margin-top: 40px; padding: 40px; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); text-align: center;">
+        <p style="color: #6b4e31; font-size: 1.8rem; font-weight: 600; font-style: italic; margin: 0;">
+            "Brewing Excellence, One Cup at a Time"
+        </p>
+    </section>
+    {% endif %}
+
+    {% if is_granted('ROLE_STAFF') and not is_granted('ROLE_ADMIN') %}
+    <!-- Staff Main Interface -->
+    <section class="staff-interface">
+        <div class="staff-welcome-card">
+            <div class="staff-welcome-content">
+                <h2>Welcome to Your Dashboard</h2>
+                <p>Start managing orders and products</p>
+                <a href="{{ path('app_products_index') }}" class="btn-order-now">
+                    <i class="fas fa-shopping-cart"></i>
+                    Order Now
+                </a>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
 {% endblock %}
 
 {% block javascripts %}

@@ -1,11 +1,15 @@
 security:
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
-        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+        App\Entity\User:
+            algorithm: auto
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: username
 
     firewalls:
         dev:
@@ -14,14 +18,44 @@ security:
 
         main:
             lazy: true
-            provider: users_in_memory
+            provider: app_user_provider
+            custom_authenticator: App\Security\LoginAuthenticator
+            user_checker: App\Security\UserChecker
+            logout:
+                path: app_logout
+                # where to redirect after logout
+                target: app_login
+
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800
+                path: /
+                # by default, the feature is enabled by checking a checkbox in the
+                # login form, uncomment the following line to always enable it.
+                #always_remember_me: true
             # no custom authenticator, just basic access
 
     # Easy way to control access for large sections of your site
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
-        - { path: ^/dashboard, roles: ROLE_USER }
+        # Public routes (accessible to everyone, including unauthenticated)
+        - { path: ^/$, roles: PUBLIC_ACCESS }
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/register, roles: PUBLIC_ACCESS }
+        - { path: ^/landing, roles: PUBLIC_ACCESS }
+        
+        # Admin and Staff routes
+        - { path: ^/admin, roles: [ROLE_ADMIN, ROLE_STAFF] }
+        
+        # Products routes (accessible to all authenticated users)
+        - { path: ^/products, roles: ROLE_USER }
+        # Orders routes (only for staff and admin)
+        - { path: ^/orders, roles: [ROLE_ADMIN, ROLE_STAFF] }
+        
+        # Customer routes (accessible to all authenticated users)
+        - { path: ^/customer, roles: ROLE_USER }
+        
+        # All other routes require authentication
+        - { path: ^/, roles: ROLE_USER }
 
 when@test:
     security:

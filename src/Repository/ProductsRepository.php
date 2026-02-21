@@ -40,4 +40,28 @@ class ProductsRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    /**
+     * Search products by name or description (case-insensitive)
+     * Returns all products that match the search query
+     */
+    public function search(string $query): array
+    {
+        // If query is empty or '*', return all products
+        if (empty($query) || $query === '*') {
+            return $this->createQueryBuilder('p')
+                ->orderBy('p.name', 'ASC')
+                ->getQuery()
+                ->getResult();
+        }
+        
+        $searchTerm = '%' . $query . '%';
+        return $this->createQueryBuilder('p')
+            ->where('LOWER(p.name) LIKE LOWER(:query)')
+            ->orWhere('LOWER(p.description) LIKE LOWER(:query)')
+            ->setParameter('query', $searchTerm)
+            ->orderBy('p.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

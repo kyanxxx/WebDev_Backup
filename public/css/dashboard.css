@@ -100,11 +100,77 @@ body {
     color: #d4af37;
 }
 
+/* Search Bar */
+.search-bar {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 2rem;
+    display: flex;
+    align-items: center;
+}
+
+.search-form {
+    display: flex;
+    width: 100%;
+    background: transparent;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 2px solid #8B5A3C;
+    transition: all 0.3s ease;
+}
+
+.search-form:focus-within {
+    box-shadow: 0 4px 15px rgba(139, 90, 60, 0.3);
+}
+
+.search-input {
+    flex: 1;
+    background: white;
+    border: none;
+    outline: none;
+    color: #333;
+    font-size: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 30px 0 0 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-button {
+    background: #8B5A3C;
+    border: none;
+    border-radius: 0 30px 30px 0;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: white;
+}
+
+.search-button:hover {
+    background: #6B4423;
+}
+
+.search-button:active {
+    background: #5a3820;
+}
+
+.search-button i {
+    font-size: 1.2rem;
+    color: white;
+}
+
 /* NEW: Content Wrapper for Sidebar + Main (Horizontal Flex Row) */
 .content-wrapper {
     display: flex;
     flex: 1; /* Takes remaining space below header */
-    min-height: 0; /* Allows flex children to shrink if needed */
+    min-height: calc(100vh - 100px); /* Minimum height to fill viewport minus header */
+    align-items: stretch; /* Ensures sidebar and main stretch to same height */
 }
 
 /* Sidebar - Now left-aligned in the row */
@@ -116,11 +182,22 @@ body {
     flex-shrink: 0; /* Prevents sidebar from shrinking */
     overflow-y: auto; /* Scroll if sidebar content grows */
     z-index: 5;
+    align-self: stretch; /* Stretches to match content-wrapper height */
+    display: flex;
+    flex-direction: column;
+    min-height: 100%; /* Ensures sidebar extends to full height */
+}
+
+.sidebar nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .sidebar nav ul {
     list-style: none;
     padding: 1rem 0;
+    flex: 1;
 }
 
 .sidebar li {
@@ -317,6 +394,20 @@ body {
 
 /* Responsive Design - Hide/collapse sidebar on mobile */
 @media (max-width: 768px) {
+    .search-bar {
+        max-width: 200px;
+        margin: 0 1rem;
+    }
+
+    .search-input {
+        font-size: 0.85rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .search-button {
+        padding: 0.6rem 1.2rem;
+    }
+
     .content-wrapper {
         flex-direction: column; /* Stack vertically on small screens */
     }
@@ -403,6 +494,22 @@ body {
 
     .header-content {
         justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .search-bar {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        margin: 0.5rem 0 0 0;
+    }
+
+    .logo-title {
+        flex: 1;
+    }
+
+    .user-info {
+        font-size: 0.9rem;
     }
 
     .header-content::after {
@@ -474,5 +581,248 @@ body {
 @media (max-width: 600px) {
     .orders-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Activities Section */
+.activities {
+    margin-top: 2rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.activities h2 {
+    font-size: 1.8rem;
+    color: #3E2723;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.activities-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    width: 100%;
+    overflow: hidden;
+}
+
+.activities-list {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #8B5A3C #f0f0f0;
+    width: 100%;
+}
+
+.activities-list::-webkit-scrollbar {
+    height: 8px;
+}
+
+.activities-list::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 4px;
+}
+
+.activities-list::-webkit-scrollbar-thumb {
+    background: #8B5A3C;
+    border-radius: 4px;
+}
+
+.activity-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #8B5A3C;
+    transition: all 0.2s ease;
+    min-width: 280px !important;
+    max-width: 320px !important;
+    flex-shrink: 0 !important;
+    width: auto;
+}
+
+.activity-card:hover {
+    background: #f0f0f0;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.activity-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+.activity-icon .text-success {
+    color: #4CAF50;
+}
+
+.activity-icon .text-warning {
+    color: #FF9800;
+}
+
+.activity-icon .text-danger {
+    color: #F44336;
+}
+
+.activity-icon .text-info {
+    color: #2196F3;
+}
+
+.activity-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.activity-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.activity-action {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-create {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.badge-update {
+    background-color: #FF9800;
+    color: white;
+}
+
+.badge-delete {
+    background-color: #F44336;
+    color: white;
+}
+
+.activity-entity {
+    font-weight: 600;
+    color: #3E2723;
+    font-size: 0.95rem;
+}
+
+.activity-time {
+    color: #666;
+    font-size: 0.85rem;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.activity-details {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    width: 100%;
+}
+
+.activity-user {
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.activity-role {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.badge-role-admin {
+    background-color: #F44336;
+    color: white;
+}
+
+.badge-role-staff {
+    background-color: #2196F3;
+    color: white;
+}
+
+.badge-role-user {
+    background-color: #9E9E9E;
+    color: white;
+}
+
+.activity-id {
+    color: #888;
+    font-family: monospace;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #999;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #ddd;
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    color: #999;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Responsive for Activities */
+@media (max-width: 768px) {
+    .activities-list {
+        flex-direction: column;
+    }
+
+    .activity-card {
+        min-width: 100%;
+        max-width: 100%;
+    }
+
+    .activity-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .activity-time {
+        margin-left: 0;
+    }
+
+    .activity-details {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
     }
 }
